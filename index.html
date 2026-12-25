@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ostatni Kurier</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="rain" aria-hidden="true"></div>
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">Gra narracyjna · prototyp</p>
+      <h1>Ostatni Kurier</h1>
+    </div>
+    <div class="stats" aria-label="Stan kuriera">
+      <div><span>Dzień</span><strong id="statDay">1</strong></div>
+      <div><span>Pieniądze</span><strong id="statMoney">70 zł</strong></div>
+      <div><span>Czas</span><strong id="statTime">420 min</strong></div>
+      <div><span>Bateria</span><strong id="statBattery">100%</strong></div>
+      <div><span>Sakwy</span><strong id="statCapacity">0 / 6</strong></div>
+      <div><span>Reputacja</span><strong id="statReputation">0</strong></div>
+    </div>
+    <button id="soundToggle" class="ghost" type="button">Dźwięk: wył.</button>
+  </header>
+
+  <main class="layout">
+    <section class="panel orders-panel">
+      <div class="panel-heading">
+        <h2>Tablica zleceń</h2>
+        <span id="ordersCount"></span>
+      </div>
+      <p class="muted">Przyjmujesz tylko w bazie. Nie możesz zabrać wszystkiego.</p>
+      <div id="ordersList" class="orders-list"></div>
+    </section>
+
+    <section class="panel map-panel">
+      <div class="panel-heading">
+        <h2>Mapa dzielnicy</h2>
+        <span id="locationName"></span>
+      </div>
+      <svg id="map" viewBox="0 0 740 440" role="img" aria-label="Mapa dzielnicy z połączeniami"></svg>
+      <div class="map-legend">
+        <span><i class="legend-line"></i> sucha trasa</span>
+        <span><i class="legend-line flooded"></i> zalana trasa</span>
+        <span><i class="legend-dot"></i> twój punkt</span>
+      </div>
+      <p id="mapHint" class="muted"></p>
+      <div id="travelActions" class="travel-actions"></div>
+    </section>
+
+    <section class="panel side-panel">
+      <div class="panel-heading">
+        <h2>Obecna lokalizacja</h2>
+      </div>
+      <div id="locationCard"></div>
+      <div id="deliveryList"></div>
+      <div class="day-actions">
+        <button id="rechargeBtn" type="button">Naładuj latarkę · 12 zł / 30 min</button>
+        <button id="endDayBtn" class="danger" type="button">Zakończ dzień</button>
+      </div>
+      <h2 class="log-title">Dziennik</h2>
+      <ol id="logList" class="log-list"></ol>
+    </section>
+  </main>
+
+  <div id="eventModal" class="modal" hidden>
+    <div class="modal-card">
+      <p class="eyebrow">Decyzja w trasie</p>
+      <h2 id="eventTitle"></h2>
+      <p id="eventText"></p>
+      <div id="eventChoices" class="modal-choices"></div>
+    </div>
+  </div>
+
+  <div id="summaryModal" class="modal" hidden>
+    <div class="modal-card">
+      <p class="eyebrow" id="summaryEyebrow"></p>
+      <h2 id="summaryTitle"></h2>
+      <div id="summaryContent"></div>
+      <div id="summaryActions" class="modal-choices"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+
+  <script src="core.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
